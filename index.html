@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login - SX Análise</title>
+<style>
+  body {
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    margin:0; padding:0;
+  }
+  #login-page {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #000;
+  }
+  .login-container {
+    background: #111;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #f39c12;
+    text-align: center;
+  }
+  .login-container input[type="password"] {
+    width: 250px;
+    padding: 15px 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    border:none;
+    outline:none;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #000;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .login-container button {
+    background-color: #22c55e; /* verde */
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  .login-container button:hover {
+    background-color: #16a34a;
+  }
+  .titulo {
+    font-size: 28px;
+    margin-bottom: 30px;
+    user-select:none;
+  }
+  .titulo .letra-s {
+    color: #ff0000; /* vermelho */
+  }
+  #error-message {
+    color: #ff4444;
+    margin-bottom: 15px;
+    min-height: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div id="login-page">
+  <div class="login-container">
+    <div class="titulo">
+      🎬 <span class="letra-s">S</span>X ANALISE
+    </div>
+    <input type="password" id="password" placeholder="Senha" maxlength="3" />
+    <div id="error-message"></div>
+    <button id="login-btn">Acessar</button>
+  </div>
+</div>
+
+<script>
+  // Lista das senhas válidas
+  const validPasswords = [
+    "qwe","rty","uio","pas","dfg","hjk","zxc","vbn","mqa","wsd",
+    "xef","mkr","plt","iov","qaz","wsx","edc","rfv","tgb","yhn",
+    "ujm","okl","pqw","sdf","vfr","egn","zpl","xmj","dcv","bhn",
+    "mko","lqp","swo","xed","cvl","bhn","mnj","pwr","klo","qaz",
+    "wse","dxf","rgt","yhb","ujn","ioz","plm","qsd","wxe","vfr",
+    "tgb","ynh","ujm","ioz","plk","qws","xrf","vbg","tyh","ujn",
+    "ikm","plo","qwe","asd","zxc","rty","fgh","vbn","ujm","ols",
+    "plk","qaz","wsx","edv","tgb","yhn","ujm","iks","loj","plq",
+    "wxe","vfg","rty","hnm","asw","xze","dvc","fgn","phr","loq"
+  ];
+
+  const passwordInput = document.getElementById('password');
+  const loginBtn = document.getElementById('login-btn');
+  const errorMessage = document.getElementById('error-message');
+  const LS_KEY = 'senha_dispositivo_sx_analise';
+
+  loginBtn.addEventListener('click', () => {
+    const password = passwordInput.value.trim().toLowerCase();
+
+    if(password.length !== 3) {
+      errorMessage.textContent = "A senha deve conter 3 letras minúsculas.";
+      return;
+    }
+
+    const storedPassword = localStorage.getItem(LS_KEY);
+
+    if(storedPassword) {
+      if(storedPassword !== password) {
+        errorMessage.textContent = "Senha incorreta para este dispositivo.";
+        return;
+      }
+      redirecionar();
+    } else {
+      if(validPasswords.includes(password)) {
+        localStorage.setItem(LS_KEY, password);
+        redirecionar();
+      } else {
+        errorMessage.textContent = "Senha inválida.";
+      }
+    }
+  });
+
+  function redirecionar() {
+    errorMessage.textContent = "";
+    window.location.href = "https://sxanalise.github.io/sx/";
+  }
+</script>
+
+</body>
+</html>
